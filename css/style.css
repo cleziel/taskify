@@ -1,0 +1,166 @@
+:root {
+  /* 🎨 Paleta clara e equilibrada */
+  --bg: #f5f7fa;          /* fundo geral suave */
+  --card: #ffffff;         /* superfícies */
+  --text: #1e293b;         /* texto principal */
+  --muted: #64748b;        /* texto secundário */
+  --accent: #2563eb;       /* azul elegante */
+  --accent-2: #3b82f6;     /* azul claro */
+  --danger: #ef4444;       /* vermelho para ações críticas */
+  --ok: #10b981;           /* verde para sucesso */
+  --border: #e2e8f0;       /* bordas suaves */
+  --shadow: 0 6px 18px rgba(0, 0, 0, 0.06); /* sombra leve */
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial;
+  background: linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%);
+  color: var(--text);
+}
+
+/* Container centralizado e espaçado */
+.container {
+  width: min(1024px, 92vw);
+  margin: 32px auto;
+}
+
+/* Títulos */
+h1 {
+  font-size: 1.9rem;
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.subtitle {
+  color: var(--muted);
+  margin-top: 4px;
+  font-size: 1rem;
+}
+
+/* Cards */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px 24px;
+  margin-top: 20px;
+  box-shadow: var(--shadow);
+  transition: box-shadow 0.2s ease, transform 0.1s ease;
+}
+.card:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  transform: translateY(-1px);
+}
+
+/* Campos e layout */
+.grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(4, 1fr);
+}
+.field { display: flex; flex-direction: column; gap: 6px; }
+.align-end { align-self: center; }
+
+/* Inputs e selects */
+label {
+  font-weight: 600;
+  color: var(--text);
+}
+input, select {
+  background: #f9fafb;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  outline: none;
+  font-size: 0.95rem;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+  height: 2.5rem;
+}
+input:focus, select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+  background: #ffffff;
+}
+
+/* Botões */
+.btn {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+  height: 2.5rem;
+}
+.btn.primary {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #ffffff;
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+}
+.btn.primary:hover {
+  opacity: 0.9;
+}
+.btn.ghost {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+.btn.ghost:hover {
+  background: #f1f5f9;
+}
+.btn.small { padding: 6px 10px; font-size: 0.9rem; }
+
+/* Badges */
+.badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  border: 1px solid var(--border);
+}
+.badge.pending { background: #f8fafc; color: var(--muted); }
+.badge.done { background: #dcfce7; border-color: #86efac; color: #166534; }
+
+/* Lista de tarefas */
+ul#task-list { list-style: none; padding: 0; margin: 0; }
+.task {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 10px;
+  background: #ffffff;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+.task:hover { background: #f9fafb; box-shadow: var(--shadow); }
+.task header { display: flex; gap: 8px; align-items: center; }
+.task h3 { margin: 0; font-size: 1rem; color: var(--text); }
+.task .meta { color: var(--muted); font-size: 0.85rem; display: flex; gap: 12px; }
+.task .actions { display: flex; gap: 8px; align-items: center; }
+
+.task.done h3 { text-decoration: line-through; color: #94a3b8; }
+
+/* Texto secundário */
+.muted { color: var(--muted); }
+.hint { color: var(--muted); font-size: 0.8rem; }
+
+.summary p { margin: 0; }
+
+.footer {
+  text-align: center;
+  color: var(--muted);
+  margin-bottom: 40px;
+  font-size: 0.9rem;
+}
+
+/* Responsivo */
+@media (max-width: 880px) {
+  .grid { grid-template-columns: 1fr; }
+}

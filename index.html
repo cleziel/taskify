@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Taskify • Lista de Tarefas</title>
+  <!-- CSS básico para visual -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="container">
+    <h1>Taskify <span aria-hidden="true">🧩</span></h1>
+    <p class="subtitle">Tarefas com filtros, ordenação e salvamento local</p>
+  </header>
+
+  <main class="container">
+    <!-- Formulário de cadastro de tarefa -->
+    <section aria-labelledby="nova-tarefa-heading" class="card">
+      <h2 id="nova-tarefa-heading">Nova tarefa</h2>
+
+      <!-- Labels associados garantem acessibilidade e clique no texto foca o input -->
+      <form id="task-form" novalidate>
+        <div class="grid">
+          <div class="field">
+            <label for="title">Título da tarefa *</label>
+            <input id="title" name="title" type="text" placeholder="Ex.: Entregar relatório" required />
+            <small class="hint">Obrigatório</small>
+          </div>
+
+          <div class="field">
+            <label for="dueDate">Prazo</label>
+            <input id="dueDate" name="dueDate" type="date" />
+          </div>
+
+          <div class="field">
+            <label for="priority">Prioridade</label>
+            <select id="priority" name="priority">
+              <option value="baixa">Baixa</option>
+              <option value="media">Média</option>
+              <option value="alta">Alta</option>
+            </select>
+          </div>
+
+          <div class="field align-end">
+            <button type="submit" class="btn primary">Adicionar</button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- Filtros, busca e ordenação -->
+    <section aria-labelledby="filtros-heading" class="card">
+      <h2 id="filtros-heading">Filtros e Ordenação</h2>
+      <div class="grid">
+        <div class="field">
+          <label for="statusFilter">Status</label>
+          <select id="statusFilter">
+            <option value="todos">Todos</option>
+            <option value="pendente">Pendentes</option>
+            <option value="concluida">Concluídas</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="sortBy">Ordenar por</label>
+          <select id="sortBy">
+            <option value="created-asc">Criação (antigas primeiro)</option>
+            <option value="created-desc">Criação (recentes primeiro)</option>
+            <option value="due-asc">Prazo (mais próximos)</option>
+            <option value="due-desc">Prazo (mais distantes)</option>
+            <option value="priority-desc">Prioridade (alta→baixa)</option>
+            <option value="priority-asc">Prioridade (baixa→alta)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="search">Busca</label>
+          <input id="search" type="search" placeholder="Filtrar por texto" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Resumo -->
+    <section aria-labelledby="resumo-heading" class="card summary">
+      <h2 id="resumo-heading">Resumo</h2>
+      <p><strong>Total:</strong> <span id="stat-total">0</span> —
+         <strong>Pendentes:</strong> <span id="stat-pending">0</span> —
+         <strong>Concluídas:</strong> <span id="stat-done">0</span></p>
+    </section>
+
+    <!-- Lista de tarefas -->
+    <section aria-labelledby="lista-heading" class="card">
+      <h2 id="lista-heading">Minhas tarefas</h2>
+      <!-- role="list" e role="listitem" ajudam tecnologias assistivas -->
+      <ul id="task-list" role="list" aria-live="polite" aria-busy="false"></ul>
+      <p id="empty-state" class="muted" hidden>Nenhuma tarefa encontrada.</p>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <small>Salvas automaticamente no seu navegador (localStorage).</small>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
